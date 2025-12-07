@@ -4,7 +4,7 @@
 #include "concurrency/OSThread.h"
 #include "configuration.h"
 #include "mesh/MeshModule.h"
-#include ".build/espruino_embedded.h"
+#include "generated/espruino_embedded.h"
 #include <vector>
 
 // Forward declare the Espruino instance type

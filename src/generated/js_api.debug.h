@@ -1,7 +1,7 @@
 /*
  * Auto-generated file - DO NOT EDIT
- * Generated from api.ts using build-espruino.py
- *
+ * Generated from api.ts using build-js.py
+ * 
  * This file contains the JavaScript bootstrap code that initializes
  * the Meshtastic API for Espruino scripts.
  */
@@ -10,8 +10,9 @@
 #define JS_API_DEBUG_H
 
 // Bootstrap JavaScript code executed when Espruino initializes
-const char *JS_API_BOOTSTRAP = R"js((() => {
-  // types.ts
+const char* JS_API_BOOTSTRAP = R"js("use strict";
+(() => {
+  // ../examples/types.ts
   var PortNum = {
     /** Deprecated: A message from outside the mesh (formerly OPAQUE) */
     UNKNOWN_APP: 0,

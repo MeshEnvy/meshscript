@@ -1,17 +1,13 @@
 #include "MeshScript.h"
 #include "configuration.h"
 
-#include ".build/MS_embedded.h"
+#include "generated/espruino_embedded.h"
 #include "MeshService.h"
 #include "mesh/Router.h"
 #include <Arduino.h>
 
 // Include API bootstrap code (debug or minified version)
-#ifdef DEBUG
-#include ".build/js_api.debug.h"
-#else
-#include ".build/js_api.debug.h"
-#endif
+#include "generated/js_api.debug.h"
 
 #define MS_DEBUG(...) LOG_DEBUG("[MeshScriptModule]: " __VA_ARGS__)
 #define MS_INFO(...) LOG_INFO("[MeshScriptModule]: " __VA_ARGS__)
@@ -52,7 +48,7 @@ extern "C" {
         }
     }
     
-    // Forward declarations for Espruino functions not in MS_embedded.h
+    // Forward declarations for Espruino functions not in espruino_embedded.h
     // ArrayBuffer view types
     typedef enum {
         ARRAYBUFFERVIEW_UINT8 = 1,
@@ -181,7 +177,7 @@ extern "C" {
 
 MeshScriptModule *meshScript;
 
-MeshScriptModule::MeshScriptModule() : MeshModule("espruino"), concurrency::OSThread("MeshScriptModule")
+MeshScriptModule::MeshScriptModule() : MeshModule("meshscript"), concurrency::OSThread("MeshScriptModule")
 {
     MS_INFO("Constructor");
 }

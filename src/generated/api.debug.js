@@ -1,5 +1,6 @@
+"use strict";
 (() => {
-  // types.ts
+  // ../examples/types.ts
   var PortNum = {
     /** Deprecated: A message from outside the mesh (formerly OPAQUE) */
     UNKNOWN_APP: 0,
@@ -64,7 +65,7 @@
     /** ATAK Forwarder Module (libcotshrink) */
     ATAK_FORWARDER: 257,
     /** Maximum allowed port number */
-    MAX: 511,
+    MAX: 511
   };
 
   // api.ts
@@ -208,14 +209,14 @@
     },
     onWaypointMessage(callback) {
       notImplemented();
-    },
+    }
   };
   var MeshtasticNative = {
     pendingMessages: [],
     addPendingMessage(portNum, to, message) {
       MeshtasticNative.pendingMessages.push({ portNum, to, message });
       console.log(
-        `Added pending message to queue: ${portNum}, ${to}, ${message}`,
+        `Added pending message to queue: ${portNum}, ${to}, ${message}`
       );
     },
     flushPendingMessages() {
@@ -233,7 +234,7 @@
     },
     sendMessage(params) {
       throw new Error("sendMessage is a native function");
-    },
+    }
   };
   global.Meshtastic = Meshtastic;
   global.PortNum = PortNum;
